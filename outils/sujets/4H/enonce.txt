@@ -1,0 +1,93 @@
+EXAMEN 8 - Lire les sorties de Git
+
+Contexte : Vous faites partie de l'équipe qui développe la gestion de stock d'une petite boutique. Le dossier stock-boutique existe déjà et contient : index.html, stock.css, stock.js, stock-v0.js, fournisseurs.txt, export.csv. Aucun dépôt Git n'existe encore ; la fenêtre Git Bash est ouverte dans le dossier parent de stock-boutique (le dossier travail). La branche principale s'appelle master.
+
+Regles : vous tapez reellement les commandes dans Git Bash. Ecrivez exactement les noms de fichiers, de branches et les messages de commit.
+Les questions marquees REPONDEZ DANS LA PAGE se repondent dans la page (ou avec la commande qcm). Faites les taches dans l'ordre.
+
+=== EXERCICE 2 - TRAVAIL PRATIQUE (12 points) ===
+
+--- Tache 1 - Démarrer le dépôt (1 point) ---
+Dans cet examen, lisez bien ce que Git affiche après chaque commande : les sorties vous guident.
+Le dossier stock-boutique est prêt : il contient déjà les fichiers du projet, mais ce n'est pas encore un dépôt Git. Tapez les commandes pour :
+  1. vous placer dans le dossier stock-boutique et y créer un dépôt Git ; (0,25 point)
+  2. déclarer votre nom et votre adresse e-mail pour tous vos projets Git ; (0,5 point)
+  3. afficher l'état des fichiers du dossier (lesquels Git ne suit pas encore). (0,25 point)
+
+--- Tache 2 - Choisir ce qui entre dans un commit (1,5 point) ---
+Après chaque git add, la commande git status vous montre ce qui entrera dans le prochain commit.
+  a) Le fichier export.csv est privé : il ne doit jamais être enregistré dans le dépôt. Placez dans la zone de staging tous les autres fichiers (index.html, stock.css, stock.js, stock-v0.js, fournisseurs.txt), puis enregistrez-les dans un commit de message « Version de depart du stock ». (0,5 point)
+  b) Ajoutez dans index.html la ligne ci-dessous :
+      <table id="articles"></table>
+  et dans stock.css la ligne ci-dessous :
+      td { text-align: right; }
+  Placez index.html et stock.css dans la zone de staging. Finalement, la modification de stock.css n'est pas prête : retirez stock.css de la zone de staging en gardant sa modification (ne l'annulez pas, elle sera enregistrée plus tard), puis enregistrez le commit « Tableau des articles », qui doit contenir seulement index.html. (1 point)
+
+--- Tache 3 - Travailler sur une branche (1,5 point) ---
+Vous êtes sur master.
+  a) Créez la branche alertes sans changer de branche. (0,25 point)
+  b) Affichez la liste des branches. (0,25 point)
+  c) Placez-vous sur la branche alertes. (0,25 point)
+  d) Créez le fichier alertes.html avec le contenu ci-dessous (bouton « Copier »), puis enregistrez-le dans un commit de message « Page des alertes de stock ». (0,5 point)
+      <!DOCTYPE html>
+      <html lang="fr">
+      <head>
+          <meta charset="UTF-8">
+          <title>Alertes</title>
+          <link rel="stylesheet" href="stock.css">
+      </head>
+      <body>
+          <h1>Articles presque epuises</h1>
+          <ul id="alertes"></ul>
+          <script src="stock.js"></script>
+      </body>
+      </html>
+  e) Revenez sur la branche master. (0,25 point)
+
+--- Tache 4 - Fusionner une branche et résoudre un conflit (2 points) ---
+Les deux branches vont modifier la même ligne de index.html : c'est ce qui provoque un conflit.
+  1. Placez-vous sur la branche alertes. Dans index.html, remplacez la ligne <h1>Stock de la boutique</h1> par la ligne ci-dessous, puis enregistrez un commit de message « Titre sur alertes ». (0,25 point)
+      <h1>Stock de la boutique - alertes de stock</h1>
+  2. Revenez sur master. Remplacez cette même ligne <h1>Stock de la boutique</h1> par la ligne ci-dessous, puis enregistrez un commit de message « Titre sur master ». (0,25 point)
+      <h1>Stock de la boutique - boutique du centre</h1>
+  3. Vous êtes sur master : fusionnez la branche alertes dans master avec git merge alertes. Git affiche :
+  a) Ouvrez index.html. Quelle ligne vient de la branche alertes ? REPONDEZ DANS LA PAGE. (0,5 point)
+      -> REPONDEZ DANS LA PAGE (question 11 de la commande qcm)
+  b) Vous décidez de garder la ligne de la branche alertes. Corrigez index.html : gardez la bonne ligne et supprimez les lignes <<<<<<<, ======= et >>>>>>>. (0,5 point)
+  c) Tapez les deux commandes qui terminent la fusion. (0,5 point)
+
+--- Tache 5 - Voir et annuler des modifications (1,5 point) ---
+  a) Ajoutez dans stock.js la ligne ci-dessous, puis affichez les modifications qui ne sont pas encore dans la zone de staging. (0,25 point)
+      stock.stylo = 120;
+  b) Placez stock.js dans la zone de staging, puis affichez les modifications qui se trouvent dans la zone de staging. (0,25 point)
+  c) Enregistrez cette modification dans un commit de message « Stock des stylos ». (0,5 point)
+  d) Par erreur, vous ajoutez dans stock.js la ligne ci-dessous. Tapez la commande qui annule cette modification : le fichier doit revenir à l'état de son dernier commit. (0,5 point)
+      stock = null;
+
+--- Tache 6 - Modifier, supprimer et renommer des fichiers (1,5 point) ---
+  a) Le fichier stock-v0.js n'est plus utilisé. Supprimez-le avec la commande Git qui prépare aussi la suppression pour le prochain commit, puis enregistrez le commit « Suppression de stock-v0 ». (0,5 point)
+  b) Renommez fournisseurs.txt en FOURNISSEURS.txt avec la commande Git qui conserve son historique, puis enregistrez le commit « Fournisseurs en majuscules ». (0,5 point)
+  c) Ajoutez dans index.html la ligne ci-dessous :
+      <button id="exporter">Exporter</button>
+  et dans stock.js la ligne ci-dessous :
+      stock.cahier = 45;
+  Placez ces modifications (et celle de stock.css mise de côté à la tâche 2) dans la zone de staging et enregistrez-les dans un commit de message « Bouton exporter et stock des cahiers ». Affichez ensuite la configuration de Git pour vérifier le nom et l'adresse e-mail qui signent vos commits. (0,5 point)
+
+--- Tache 7 - Consulter l'historique (0,5 point) ---
+Tapez la commande qui :
+  a) affiche seulement les commits faits depuis aujourd'hui (écrivez la date du jour au format AAAA-MM-JJ) ; (0,25 point)
+  b) affiche seulement les commits dont vous êtes l'auteur (avec le nom déclaré à la tâche 1). (0,25 point)
+
+--- Tache 8 - Relier le dépôt à GitHub (1 point) ---
+Le dépôt GitHub vide de l'équipe est remplacé ici par le dépôt distant ../../distant/stock-boutique.git (adresse à utiliser depuis le dossier stock-boutique).
+  a) Ajoutez ce dépôt distant sous le nom origin. (0,5 point)
+  b) Envoyez la branche master sur le dépôt distant. (0,5 point)
+
+--- Tache 9 - Partager le travail (1 point) ---
+  a) Envoyez la branche alertes sur le dépôt distant. (0,5 point)
+  b) Tapez la commande vue au TP 4 qui enregistre vos identifiants GitHub, pour ne plus avoir à les retaper à chaque push. (0,5 point)
+
+--- Tache 10 - Question sur GitHub (0,5 point) ---
+  Après git push origin alertes, Git affiche la ligne « * [new branch]  alertes -> alertes ». Que signifie-t-elle ? REPONDEZ DANS LA PAGE. (0,5 point)
+      -> REPONDEZ DANS LA PAGE (question 12 de la commande qcm)
+

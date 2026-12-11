@@ -1,0 +1,1 @@
+window.V={"NOM":"abdelrahmen","PRENOM":"maayouf","GROUPE":"g4","SUJET":"4H","MODE":"examen","T0":1796987563,"FIN":1796993263,"RENDU":0,"CODE":"","X":"alertes","FX":"","Y":"","FY":"","C":"","M1":"","BC":"alertes","LBR":"<h1>Stock de la boutique - alertes de stock</h1>","FINAL":"<h1>Stock de la boutique - boutique du centre</h1>"};

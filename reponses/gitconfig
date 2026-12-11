@@ -1,0 +1,8 @@
+[init]
+	defaultBranch = master
+[pull]
+	rebase = false
+[core]
+	editor = true
+[safe]
+	directory = *

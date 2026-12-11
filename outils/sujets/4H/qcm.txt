@@ -1,0 +1,73 @@
+@1
+Question 1. Que signifie le message « nothing to commit, working tree clean » ?
+   a) les fichiers ont été supprimés
+   b) toutes les modifications sont enregistrées dans un commit
+   c) le dépôt est vide
+   d) le dépôt distant est à jour
+@2
+Question 2. Quelle commande crée la branche test et vous place dessus en une seule fois ?
+   a) git merge test
+   b) git switch -c test
+   c) git branch -m test
+   d) git restore test
+@3
+Question 3. Quelle commande affiche seulement les 3 derniers commits ?
+   a) git log --since=3
+   b) git log --all3
+   c) git log -n3
+   d) git log --max=3days
+@4
+Question 4. Après git mv a.txt b.txt, que montre git status ?
+   a) deleted: a.txt et untracked: b.txt
+   b) modified: b.txt
+   c) nothing to commit
+   d) renamed: a.txt -> b.txt
+@5
+Question 5. Quelle commande affiche les commits dont l'auteur est hajer ?
+   a) git log --author="hajer"
+   b) git log --user="hajer"
+   c) git config --author hajer
+   d) git log -n hajer
+@6
+Question 6. Vous tapez git status dans un dossier qui n'est pas un dépôt. Quel message obtenez-vous ?
+   a) Already up to date
+   b) nothing to commit
+   c) Untracked files
+   d) fatal: not a git repository
+@7
+Question 7. Dans quel cas utilise-t-on git clone plutôt que git init ?
+   a) pour créer un nouveau projet vide
+   b) quand le projet existe déjà sur GitHub et qu'on n'en a pas encore de copie locale
+   c) pour créer une branche
+   d) pour envoyer un projet sur GitHub
+@8
+Question 8. Que fait git push origin test si la branche test n'existe pas encore sur GitHub ?
+   a) elle crée la branche test sur GitHub et y envoie ses commits
+   b) elle échoue toujours
+   c) elle fusionne test dans master sur GitHub
+   d) elle supprime la branche test locale
+@9
+Question 9. Quelle commande envoie la branche groupe1 sur le dépôt distant ?
+   a) git push origin groupe1
+   b) git remote add groupe1
+   c) git pull origin groupe1
+   d) git branch origin groupe1
+@10
+Question 10. Quelle est la différence entre Git et GitHub ?
+   a) GitHub est installé sur l'ordinateur, Git est en ligne
+   b) Git sert seulement à créer des comptes
+   c) ce sont deux noms du même logiciel
+   d) Git gère les versions sur l'ordinateur ; GitHub héberge les dépôts en ligne
+@11
+Tache 4. Quelle ligne vient de la branche alertes ?
+   a) <h1>Stock de la boutique - alertes de stock</h1>
+   b) <h1>Stock de la boutique</h1>
+   c) <<<<<<< HEAD
+   d) <h1>Stock de la boutique - boutique du centre</h1>
+@12
+Tache 10. Après git push origin alertes, Git affiche la ligne « * [new branch]  alertes -> alertes ». Que signifie-t-elle ?
+   a) La branche alertes a été créée sur votre ordinateur
+   b) La branche alertes a été fusionnée dans master
+   c) La branche alertes a été créée sur le dépôt distant
+   d) Votre commit a été annulé
+@fin
